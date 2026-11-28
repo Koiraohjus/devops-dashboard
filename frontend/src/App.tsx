@@ -31,6 +31,7 @@ interface History {
   collected_at: string
   stars: number
   forks: number
+  commits: number
 }
 
 function App() {
@@ -74,46 +75,55 @@ function App() {
   }
 
   return (
-    <div>
+    <div >
       <h1>DevOps Dashboard</h1>
-      <h2>Repository</h2>
-      <p>Name: {repo.name}</p>
-      <p>Stars: {repo.stars}</p>
-      <p>Forks: {repo.forks}</p>
-      <h2>Recent comments</h2>
-     {commits.map(commit => (
-      <div key={commit.sha}>
-        <p>{commit.message}</p>
-        <p>Author: {commit.author}</p>
-      </div>
-      ))}
-      <h2>Latest build</h2>
-      {workflow && (
-        <div>
-          <p>status: {workflow.status}</p>
-          <p>conclusion: {workflow.conclusion}</p>
+      <div className= "dashboard-grid">
+        <div className="card">
+          <h2>Repository</h2>
+          <p>Name: {repo.name}</p>
+          <p>Stars: {repo.stars}</p>
+          <p>Forks: {repo.forks}</p>
+          <button onClick={saveSnapshot}>Save snapshot</button>
         </div>
-      )}
-      <button onClick={saveSnapshot}>Save snapshot</button>
-      <LineChart
-        width={600}
-        height={300}
-        data={history}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
+        <div className="card">
+          <h2>Latest build</h2>
+          {workflow && (
+            <div>
+              <p>status: {workflow.status}</p>
+              <p>conclusion: {workflow.conclusion}</p>
+            </div>
+          )}
+        </div>
+        <div className="card" style={{ gridColumn: 'span 2' }}>
+          <h2>Recent comments</h2>
+          {commits.map(commit => (
+          <div key={commit.sha}>
+            <p>{commit.message}</p>
+            <p>Author: {commit.author}</p>
+          </div>
+          ))}
+        </div>       
+        <LineChart
+          className="chart-card"
+          width="100%"
+          height={500}
+          data={history}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
 
-        <XAxis dataKey="collected_at" />
+          <XAxis dataKey="collected_at" />
 
-        <YAxis />
+          <YAxis />
 
-        <Tooltip />
+          <Tooltip />
 
-        <Line
-          type="monotone"
-          dataKey="commits"
-          stroke="#8884d8"
-        />
-      </LineChart>
+          <Line
+            type="monotone"
+            dataKey="commits"
+            stroke="#8884d8"
+          />
+        </LineChart>
+      </div>
     </div>
   )
 }
