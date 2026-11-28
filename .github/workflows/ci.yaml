@@ -1,5 +1,7 @@
-name: CI
+#GitHub Actions workflow
 
+name: CI
+#Run on push to main branch
 on:
   push:
     branches:
@@ -32,3 +34,7 @@ jobs:
       - name: Install backend dependencies
         working-directory: backend
         run: npm install
+
+      - name: Build backend Docker image
+        working-directory: backend
+        run: docker build -t backend .
