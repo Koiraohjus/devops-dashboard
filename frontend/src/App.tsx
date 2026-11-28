@@ -55,7 +55,8 @@ function App() {
       .then(response => {
         setWorkflow(response.data)
       })
-  }, [])
+      console.log(history)
+  }, [history])
 
   const saveSnapshot = async() => {
     try {
